@@ -12,7 +12,7 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 
 export const metadata: Metadata = {
   title: {
-    default: "Zach Cohn — Lighting & Projections Designer",
+    default: "Zach Cohn",
     template: "%s — Zach Cohn",
   },
   description:
