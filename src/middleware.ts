@@ -51,6 +51,19 @@ async function reportToUmami(
   request: NextRequest,
   headers: Record<string, string>,
 ) {
+  /*
+   * Umami derives session geo from the request it receives, which is this
+   * server talking to Umami — so the real client IP and user agent have to be
+   * carried in the event data instead.
+   */
+  const data: Record<string, string> = { ...headers };
+  const clientIp =
+    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ||
+    request.headers.get("x-real-ip");
+  if (clientIp) data["client-ip"] = clientIp;
+  const userAgent = request.headers.get("user-agent");
+  if (userAgent) data["user-agent"] = userAgent.slice(0, MAX_VALUE_LENGTH);
+
   try {
     const response = await fetch("https://umami.zachwcohn.com/api/send", {
       method: "POST",
@@ -66,7 +79,7 @@ async function reportToUmami(
           hostname: request.nextUrl.hostname,
           url: request.nextUrl.pathname,
           name: "agent-header",
-          data: headers,
+          data,
         },
       }),
     });
