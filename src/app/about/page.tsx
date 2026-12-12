@@ -3,6 +3,7 @@ import React from "react";
 import styles from "./About.module.css";
 import TopContainer from "@/components/Layout/TopContainer/TopContainer";
 import Image from "next/image";
+import Link from "next/link";
 import HeroBackdrop from "@/components/HeroBackdrop/HeroBackdrop";
 
 export default function About() {
@@ -32,6 +33,13 @@ export default function About() {
                           engineer and build custom tools that integrate with lighting and
                           video systems to improve efficiency and expand production
                           possibilities.
+                      </p>
+                      <p>
+                          For a full list of work, see{" "}
+                          <Link href="/cv" className="link--inline">
+                              my CV
+                          </Link>
+                          .
                       </p>
                   </div>
               </div>

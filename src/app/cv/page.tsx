@@ -68,27 +68,22 @@ const CV: { category: string; rows: string[][] }[] = [
 export default function CvPage() {
   return (
     <div className={styles.container}>
-      <h1>Zach Cohn</h1>
-      <p className={styles.contact}>
-        Lighting and projections designer · New York City
-        <br />
-        <a href="mailto:contact@zachwcohn.com">contact@zachwcohn.com</a>
-        <span aria-hidden="true"> · </span>
-        <a href="tel:+16464772420">(646)-477-2420</a>
-        <span aria-hidden="true"> · </span>
-        zachwcohn.com
-      </p>
+      {/* The site nav already says whose page this is; paper has no nav. */}
+      <h1 className="sr-only">CV</h1>
+      <header className={styles.printOnly}>
+        <h1>Zach Cohn</h1>
+        <p className={styles.contact}>
+          Lighting and projections designer · New York City
+          <br />
+          <a href="mailto:contact@zachwcohn.com">contact@zachwcohn.com</a>
+          <span aria-hidden="true"> · </span>
+          <a href="tel:+16464772420">(646)-477-2420</a>
+          <span aria-hidden="true"> · </span>
+          zachwcohn.com
+        </p>
+      </header>
       <div className={styles.scroll}>
         <table className={styles.table}>
-          <thead>
-            <tr>
-              {COLUMNS.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
           {CV.map(({ category, rows }) => (
             <tbody key={category}>
               <tr>
@@ -99,6 +94,13 @@ export default function CvPage() {
                 >
                   {category}
                 </th>
+              </tr>
+              <tr className={styles.columns}>
+                {COLUMNS.map((column) => (
+                  <th key={column} scope="col">
+                    {column}
+                  </th>
+                ))}
               </tr>
               {rows.map((row, index) => (
                 <tr key={index}>

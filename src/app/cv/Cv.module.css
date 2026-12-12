@@ -2,7 +2,6 @@
    inside this wrapper instead of widening the page. */
 .scroll {
   overflow-x: auto;
-  margin-block-start: var(--space-6);
 }
 
 .table {
@@ -20,7 +19,7 @@
   vertical-align: top;
 }
 
-.table thead th {
+.table .columns th {
   color: var(--text-muted);
   font-weight: normal;
   white-space: nowrap;
@@ -31,6 +30,11 @@
   font-size: var(--step-1);
 }
 
+/* The first section sits at the top of the page and needs no gap above. */
+.table tbody:first-of-type .category {
+  padding-block-start: 0;
+}
+
 .contact {
   margin-block-start: var(--space-2);
   color: var(--text-muted);
@@ -38,6 +42,11 @@
 
 .contact a {
   color: var(--primary-text);
+}
+
+/* Name and contact details: redundant on the site, needed on paper. */
+.printOnly {
+  display: none;
 }
 
 /* Print is set tight so the whole CV lands on one sheet. */
@@ -54,6 +63,10 @@
     margin-block-start: 0;
     font-size: 8.5pt;
     line-height: 1.3;
+  }
+
+  .printOnly {
+    display: block;
   }
 
   .scroll {
@@ -81,7 +94,8 @@
     break-inside: avoid;
   }
 
-  .table tr:has(.category) {
+  .table tr:has(.category),
+  .table .columns {
     break-after: avoid;
   }
 }
