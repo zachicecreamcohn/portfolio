@@ -32,12 +32,6 @@
   color: var(--primary-text);
 }
 
-.intro {
-  color: var(--text-muted);
-  max-width: 34ch;
-  margin-top: var(--space-4);
-}
-
 .buttonContainer {
   display: flex;
   flex-wrap: wrap;
@@ -46,10 +40,6 @@
 }
 
 @media (max-width: 48rem) {
-  .intro {
-    max-width: none;
-  }
-
   .buttonContainer {
     flex-direction: column;
     align-items: stretch;

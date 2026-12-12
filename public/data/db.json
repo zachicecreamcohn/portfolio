@@ -79,6 +79,7 @@
           "link": "/design/curious-incident-chaminade"
       },
       {
+          "hidden": true,
           "previewTitle": "Murder on the Orient Express",
           "title": "Murder on the Orient Express",
           "blurb": "Assistant Projection Design",
