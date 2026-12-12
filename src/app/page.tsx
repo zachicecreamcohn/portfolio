@@ -24,12 +24,9 @@ export default function Home() {
             im <span className={styles.name}>zach cohn</span>,
           </h1>
           <h1 className={styles.title}>
-            <span className={styles.color}>lighting </span>
-            and <span className={styles.color}>projections designer</span>
+            <span className={styles.color}>projections </span>
+            and <span className={styles.color}>lighting designer</span>
           </h1>
-          <p className={styles.intro}>
-            an NYC-based designer
-          </p>
 
           <div className={styles.buttonContainer}>
             <Button href="/contact" variant="primary">
