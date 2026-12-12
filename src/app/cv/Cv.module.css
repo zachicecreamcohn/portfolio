@@ -1,0 +1,87 @@
+/* The columns do not fit narrow screens, so the table scrolls sideways
+   inside this wrapper instead of widening the page. */
+.scroll {
+  overflow-x: auto;
+  margin-block-start: var(--space-6);
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+  text-align: start;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-4) var(--space-2) 0;
+  border-block-end: 1px solid var(--border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.table thead th {
+  color: var(--text-muted);
+  font-weight: normal;
+  white-space: nowrap;
+}
+
+.table .category {
+  padding-block-start: var(--space-7);
+  font-size: var(--step-1);
+}
+
+.contact {
+  margin-block-start: var(--space-2);
+  color: var(--text-muted);
+}
+
+.contact a {
+  color: var(--primary-text);
+}
+
+/* Print is set tight so the whole CV lands on one sheet. */
+@media print {
+  @page {
+    margin: 0.5in;
+  }
+
+  .container h1 {
+    font-size: 18pt;
+  }
+
+  .contact {
+    margin-block-start: 0;
+    font-size: 8.5pt;
+    line-height: 1.3;
+  }
+
+  .scroll {
+    overflow: visible;
+    margin-block-start: 6pt;
+  }
+
+  .table {
+    font-size: 8pt;
+    line-height: 1.2;
+  }
+
+  .table th,
+  .table td {
+    padding: 2pt 8pt 2pt 0;
+  }
+
+  .table .category {
+    padding-block-start: 10pt;
+    font-size: 10pt;
+  }
+
+  /* Keep a credit on one page, and a section heading with its first row. */
+  .table tr {
+    break-inside: avoid;
+  }
+
+  .table tr:has(.category) {
+    break-after: avoid;
+  }
+}

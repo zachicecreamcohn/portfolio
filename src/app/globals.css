@@ -406,3 +406,28 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------- print */
+
+/* Ink on paper: drop the site chrome and the dark palette. `html:root`
+   outranks the theme class on <html>, which sets some of these too. */
+@media print {
+  html:root {
+    --bg: #fff;
+    --text: #000;
+    --text-muted: #333;
+    --text-subtle: #333;
+    --border: #999;
+    --primary-text: #000;
+  }
+
+  header:has(> nav[aria-label="Main"]),
+  .skip-link {
+    display: none;
+  }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+}

@@ -18,6 +18,12 @@ const nextConfig = {
           "https://docs.google.com/document/d/1eN_pMOG4Rz2iXEkLVxvSXaXTNk_DsOvEr194x6ckBiA/edit?tab=t.0",
         permanent: false,
       },
+      /* The PDF CV was replaced by the /cv page. */
+      {
+        source: "/resume/lighting-projections.pdf",
+        destination: "/cv",
+        permanent: true,
+      },
       /* The /dev section was removed; this was its one surviving page. */
       {
         source: "/dev/love-note-printer",

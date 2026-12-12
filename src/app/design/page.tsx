@@ -12,12 +12,7 @@ export default function Page() {
     <div className={styles.container}>
       <p className={styles.cvLink}>
         For a full list of work, see{" "}
-        <Link
-          href="/resume/lighting-projections.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="link--inline"
-        >
+        <Link href="/cv" className="link--inline">
           my CV
         </Link>
       </p>

@@ -15,6 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/about", priority: 0.8 },
     { path: "/design", priority: 0.9 },
     { path: "/design/love-note-printer", priority: 0.5 },
+    { path: "/cv", priority: 0.7 },
     { path: "/tools", priority: 0.6 },
     { path: "/tools/script-follow-along", priority: 0.4 },
     { path: "/posts", priority: 0.8 },
