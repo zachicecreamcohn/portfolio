@@ -49,6 +49,23 @@
   display: none;
 }
 
+/* Phones: shrink the type and let headings wrap so four columns fit. */
+@media (max-width: 40rem) {
+  .table {
+    font-size: 0.6875rem;
+    line-height: 1.3;
+  }
+
+  .table th,
+  .table td {
+    padding: var(--space-1) var(--space-2) var(--space-1) 0;
+  }
+
+  .table .columns th {
+    white-space: normal;
+  }
+}
+
 /* Print is set tight so the whole CV lands on one sheet. */
 @media print {
   @page {
