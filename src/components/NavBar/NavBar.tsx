@@ -33,6 +33,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { title: "Work", path: "/design" },
   { title: "About", path: "/about" },
+  { title: "CV", path: "/cv" },
   { title: "Writing", path: "/posts", requiresPosts: true },
   { title: "Tools", path: "/tools", requiresTools: true },
 ];
